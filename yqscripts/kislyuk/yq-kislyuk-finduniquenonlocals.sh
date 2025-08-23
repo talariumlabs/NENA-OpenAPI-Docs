@@ -1,4 +1,4 @@
-find . -type f \( -iname '*.yaml' -o -iname '*.yml' \) -exec \
+find NENA911/ -type f \( -iname '*.yaml' -o -iname '*.yml' \) -exec \
   sh -c '
     for f do
       printf "==> %s\n" "$f"
