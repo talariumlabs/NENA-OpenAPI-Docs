@@ -47,13 +47,16 @@
       <table class="table table-bordered table-striped">
         <thead class="table-dark">
           <tr>
+            <th>NENA Github Repository</th>
             <th>OpenAPI Document</th>
           </tr>
         </thead>
         <tbody>
           {{#files}}
           <tr>
-            <td><a href="{{.}}" class="text-decoration-none">{{.}}</a></td>
+            <td><a href="https://github.com/NENA911/{{#dir}}{{dir}}{{/dir}}">{{#dir}}{{dir}}{{/dir}}</a></td>
+            <td><a href="https://github.com/NENA911/{{#dir}}{{dir}}/blob/main/{{/dir}}{{rest}}.yaml" class="text-decoration-none">{{rest}}.yaml</a>
+              (<a href="{{#dir}}{{dir}}/{{/dir}}{{restRaw}}" class="text-decoration-none">Redocly</a> | docusaurus)</td>
           </tr>
           {{/files}}
         </tbody>
