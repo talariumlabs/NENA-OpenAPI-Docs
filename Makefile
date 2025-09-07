@@ -41,19 +41,6 @@ update-nena-repos:
 copy-eido-json:
 	cp -r $(NENA_DIR)/EIDO-JSON/Schema/ $(EIDOJSON)
 
-copy-openapi-files: $(OPENAPI_OUT_FILES)
-	@echo "Copied $(words $(OPENAPI_OUT_FILES)) file(s) into $(OPENAPI_DIR)/"
-
-$(OPENAPI_DIR)/%: $(NENA_DIR)/%
-	@mkdir -p "$(@D)"
-	@cp -f "$<" "$@"
-	@cp $(NENA_DIR)/i3-Common/i3-common.yaml "$(@D)"
-	#^ Copy i3-common.yaml to the same directory where we just put the target
-	#^ This is required for every OpenAPI document published by NENA except EIDO-JSON
-	@cp -r $(<D)/* $(@D)
-	#^ Recursively copy the entire contents of this directory (ensuring that external $refs can be resolved)
-	#^ Currently, this is only required for EIDO-JSON
-
 initialize: clone-nena-repos
 
 .PHONY: clone-nena-repos update-nena-repos copy-eido-json copy-openapi-files initialize
@@ -78,6 +65,19 @@ show-redocly:
 ################################################################################
 # Generate bundled OpenAPI files and HTML documentation
 ################################################################################
+$(OPENAPI_DIR)/%: $(NENA_DIR)/%
+	@mkdir -p "$(@D)"
+	@cp -f "$<" "$@"
+	@cp $(NENA_DIR)/i3-Common/i3-common.yaml "$(@D)"
+	#^ Copy i3-common.yaml to the same directory where we just put the target
+	#^ This is required for every OpenAPI document published by NENA except EIDO-JSON
+	@cp -r $(<D)/* $(@D)
+	#^ Recursively copy the entire contents of this directory (ensuring that external $refs can be resolved)
+	#^ Currently, this is only required for EIDO-JSON
+
+openapi-files: $(OPENAPI_OUT_FILES)
+	@echo "Copied $(words $(OPENAPI_OUT_FILES)) file(s) into $(OPENAPI_DIR)/"
+
 # Generate all bundled files
 bundled: $(BUNDLED_FILES)
 
@@ -99,7 +99,7 @@ redocly: $(REDOCLY_FILES) indexpage
 
 $(REDOCLY_DIR)/%.html: $(BUNDLED_DIR)/%.yaml
 	@echo "Generating HTML docs for $< into $@"
-	$(REDOCLY) build-docs $< --output $@
+	$(REDOCLY) build-docs $< --output $@ -t templates/redocly/template.hbs
 
 # Generate top-level index.html
 # Rule to generate the index.html file
