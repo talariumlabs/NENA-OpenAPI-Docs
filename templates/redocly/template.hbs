@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    {{#if templateOptions.metaDescription}}
+    <meta name="description" content="{{{templateOptions.metaDescription}}}"/>
+    {{/if}}
+    {{{redocHead}}}            <!-- Redoc assets go here -->
+    {{#if templateOptions.siteCss}}
+    <link rel="stylesheet" href="{{templateOptions.siteCss}}"/>
+    {{/if}}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="{{templateOptions.homeHref}}">{{templateOptions.brandName}}</a>
+      <img src="../../images/white-256.png" />
+      <!-- add your nav here -->
+    </header>
+
+    <main id="redoc-container">
+      {{{redocHTML}}}          <!-- Redoc app mounts here -->
+    </main>
+
+    <footer class="site-footer">
+      © {{templateOptions.year}} {{templateOptions.brandName}}
+    </footer>
+  </body>
+</html>

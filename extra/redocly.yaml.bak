@@ -1,0 +1,6 @@
+openapi:
+  schemaDefinitionsTagName: Schemas
+logo:
+  image: ./images/logo.png
+  altText: Talarium Labs
+  link: https://talariumlabs.io

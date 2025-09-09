@@ -1,5 +1,7 @@
 NENA911/
 yaml/
+_openapis/
 _bundled/
+_redocly/
 docs/
 node_modules/

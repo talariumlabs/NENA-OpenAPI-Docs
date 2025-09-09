@@ -1,0 +1,17 @@
+site_name: My Schemas
+theme:
+  name: material
+  features:
+    - navigation.top
+    - navigation.footer        # shows prev/next links automatically
+    - content.code.copy
+plugins:
+  - search
+  - awesome-pages
+markdown_extensions:
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - admonition
+  - tables
+  - attr_list

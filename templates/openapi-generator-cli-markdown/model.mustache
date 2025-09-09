@@ -1,0 +1,16 @@
+{{#models}}
+{{#model}}
+# {{{classname}}}
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+{{#parent}}
+{{#parentVars}}| **{{name}}** | {{#isArray}}**array** of {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}{{/isArray}}{{^isArray}}{{#isListContainer}}**array** of {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}{{/isListContainer}}{{^isListContainer}}{{#isMap}}**map**(string → {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}){{/isMap}}{{^isMap}}{{#isMapContainer}}**map**(string → {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}){{/isMapContainer}}{{^isMapContainer}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/isMapContainer}}{{/isMap}}{{/isListContainer}}{{/isArray}} | {{description}} | {{^required}}[optional] {{/required}}{{#readOnly}}[readonly] {{/readOnly}}{{#defaultValue}}[default to {{{.}}}]{{/defaultValue}} |
+{{/parentVars}}
+{{/parent}}
+{{#vars}}| **{{name}}** | {{#isArray}}**array** of {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}{{/isArray}}{{^isArray}}{{#isListContainer}}**array** of {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}{{/isListContainer}}{{^isListContainer}}{{#isMap}}**map**(string → {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}){{/isMap}}{{^isMap}}{{#isMapContainer}}**map**(string → {{#items}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/items}}){{/isMapContainer}}{{^isMapContainer}}{{#isPrimitiveType}}**{{dataType}}**{{/isPrimitiveType}}{{^isPrimitiveType}}[**{{complexType}}**]({{complexType}}.md){{/isPrimitiveType}}{{/isMapContainer}}{{/isMap}}{{/isListContainer}}{{/isArray}} | {{description}} | {{^required}}[optional] {{/required}}{{#readOnly}}[readonly] {{/readOnly}}{{#defaultValue}}[default to {{{.}}}]{{/defaultValue}} |
+{{/vars}}
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+    {{/model}}
+{{/models}}

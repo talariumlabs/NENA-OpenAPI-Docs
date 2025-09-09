@@ -83,7 +83,7 @@ bundled: $(BUNDLED_FILES)
 
 $(BUNDLED_DIR)/%.yaml: $(OPENAPI_DIR)/%.yaml
 	@echo "Bundling $< into $@"
-	$(REDOCLY) bundle $< --output $@
+	$(REDOCLY) bundle --dereferenced $< --output $@
 
 $(EIDOJSON)/openapi_bundled.yaml:
 	$(REDOCLY) bundle $(EIDOJSON)/openapi.yaml --output $@
